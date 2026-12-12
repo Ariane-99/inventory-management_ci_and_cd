@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+coverage/
+*.log
+
+# SQLite databases and backups
+*.db
+*.db-wal
+*.db-shm
+
+# Temporary diagnostic script
+inspect-db.js
