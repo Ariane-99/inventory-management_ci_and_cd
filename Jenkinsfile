@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -12,28 +13,28 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Build Test Image') {
             steps {
-                bat 'npm.cmd ci'
+                bat 'docker build --target test -t inventory-management-system-test:%BUILD_NUMBER% .'
             }
         }
 
         stage('Run Automated Tests') {
             steps {
-                bat 'npm.cmd test'
+                bat 'docker run --rm inventory-management-system-test:%BUILD_NUMBER%'
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Build Production Image') {
             steps {
-                bat 'docker build -t inventory-management-system:%BUILD_NUMBER% .'
+                bat 'docker build --target production -t inventory-management-system:%BUILD_NUMBER% .'
             }
         }
     }
 
     post {
         success {
-            echo 'SUCCESS: Tests passed and Docker image was built.'
+            echo 'SUCCESS: Automated tests passed and production Docker image was built.'
         }
 
         failure {
